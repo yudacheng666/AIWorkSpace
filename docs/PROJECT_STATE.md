@@ -1,14 +1,13 @@
-# 2026-12-14｜日常工作记录上下文读取范围最小化（PR #67 文档候选）
+# 2026-12-14｜日常工作记录上下文读取范围最小化（PR #67 已合并）
 
-- **用户问题**：工作记录对话使用少量消息就频繁达到上下文上限，要求深度核查并立即修复。
+- **用户问题**：工作记录对话使用少量消息就频繁达到上下文上限，要求深度核查并修复。
 - **核查结论**：历史 `WORK_ARCHIVE_CHATGPT_WORKFLOW.md` 第 3 节仍要求每次写入读取 `AGENTS.md`、`REQUIREMENTS.md`、`PROJECT_STATE.md`、`DECISIONS.md` 和整个 `app.py`；`REQUIREMENTS.md` 第 9 项“新对话主动读取既有历史”没有限定范围。日常规则虽已将操作规则作为唯一流程入口，但未充分明确 RECORD／TASK／STEP 的按需读取范围，造成执行歧义。
 - **修复内容**：保留 RECORD 事实轮与 TASK／STEP 行动轮，明确两轮是独立语义分析而不是两轮全库检索；新增 RECORD 按日期／项目／对象／关键词查重；只有存在行动候选时才查询相关范围精简任务索引；只有选定具体对象准备修改时才读取其完整有效事件链；总结仅读取指定期间，历史 SUMMARY 按需读取。同步更新 `AGENTS.md`、`docs/AI_WORKSPACE_OPERATING_RULES.md`、`docs/WORK_ARCHIVE_CHATGPT_WORKFLOW.md`、`docs/REQUIREMENTS.md`、`docs/DECISIONS.md`。
 - **安全边界**：未修改产品代码、VERSION 或真实 Google Drive 业务数据。对象身份、validator、完整目标事件链、revision、merge_basis、冲突保护、追加式写入、完成确认及写入后回读验证全部保留。
-- **基线与候选**：main 基线 `08a13ceaf410ef9bee1a740cf1e534af2ffa448a`；分支 `docs/20261214-context-efficient-workflow`；Draft PR [#67](https://github.com/yudacheng666/AIWorkSpace/pull/67)，包含五份规则／需求／决策文档及本状态记录，共 6 个文件、65 additions／23 deletions；PR 当前 head SHA 以 GitHub 最新元数据为准。
-- **验证**：已从 PR 分支回读五份规则／需求／决策文档及本状态记录关键段，确认新规则存在、历史全量读取清单已标记废止、产品需求与决策记录同步，PR mergeable=true。纯文档低风险变更，不运行产品 CI、不重复安排 Codex；尚未合并 main。
-- **下一步**：等待用户审阅并明确批准合并。合并前 main 规则仍是旧版；本分支规则尚未生效。不得声称用户本机已部署或真实数据已验收。
+- **发布结果**：用户于 2026-12-14 明确指示“发布”；Draft PR #67 转为 Ready 并合并至 main。PR 合并提交 `5a7916e093bae18ac3fe83493873ca1cea82a815`，main 已回读确认包含新规则。PR 变更 6 个文档文件（65 additions／23 deletions）。
+- **验证**：已从 main 回读 `AI_WORKSPACE_OPERATING_RULES.md`、`AGENTS.md`、`WORK_ARCHIVE_CHATGPT_WORKFLOW.md`、`REQUIREMENTS.md`、`DECISIONS.md`，确认最小读取规则和旧规则废止内容均已生效。纯文档低风险变更，不运行产品 CI、不安排 Codex。此合并仅发布仓库规则，不等于用户本机软件已部署或真实 Drive 数据已验收。
+- **下一步**：后续日常工作记录从 GitHub main 的最新操作规则开始；若软件本机没有同步更新的业务逻辑，不需要为本次纯规则文档变更升级客户端。
 
----
 
 # 2026-11-25｜PR #65 正式合并发布：看板排序、人工受阻、今日跟进
 
