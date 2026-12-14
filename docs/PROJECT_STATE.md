@@ -1,3 +1,15 @@
+# 2026-12-14｜日常工作记录上下文读取范围最小化（PR #67 文档候选）
+
+- **用户问题**：工作记录对话使用少量消息就频繁达到上下文上限，要求深度核查并立即修复。
+- **核查结论**：历史 `WORK_ARCHIVE_CHATGPT_WORKFLOW.md` 第 3 节仍要求每次写入读取 `AGENTS.md`、`REQUIREMENTS.md`、`PROJECT_STATE.md`、`DECISIONS.md` 和整个 `app.py`；`REQUIREMENTS.md` 第 9 项“新对话主动读取既有历史”没有限定范围。日常规则虽已将操作规则作为唯一流程入口，但未充分明确 RECORD／TASK／STEP 的按需读取范围，造成执行歧义。
+- **修复内容**：保留 RECORD 事实轮与 TASK／STEP 行动轮，明确两轮是独立语义分析而不是两轮全库检索；新增 RECORD 按日期／项目／对象／关键词查重；只有存在行动候选时才查询相关范围精简任务索引；只有选定具体对象准备修改时才读取其完整有效事件链；总结仅读取指定期间，历史 SUMMARY 按需读取。同步更新 `AGENTS.md`、`docs/AI_WORKSPACE_OPERATING_RULES.md`、`docs/WORK_ARCHIVE_CHATGPT_WORKFLOW.md`、`docs/REQUIREMENTS.md`、`docs/DECISIONS.md`。
+- **安全边界**：未修改产品代码、VERSION 或真实 Google Drive 业务数据。对象身份、validator、完整目标事件链、revision、merge_basis、冲突保护、追加式写入、完成确认及写入后回读验证全部保留。
+- **基线与候选**：main 基线 `08a13ceaf410ef9bee1a740cf1e534af2ffa448a`；文档候选提交 `989a222c266341538c959578743c95ccad5cc0be`；分支 `docs/20261214-context-efficient-workflow`；Draft PR [#67](https://github.com/yudacheng666/AIWorkSpace/pull/67)，5 个文档文件，53 additions／23 deletions。
+- **验证**：已从 PR 分支回读五份文件，确认新规则存在、历史全量读取清单已标记废止、产品需求与决策记录同步。纯文档低风险变更，不运行产品 CI、不重复安排 Codex；尚未合并 main。
+- **下一步**：等待用户审阅并明确批准合并。合并前 main 规则仍是旧版；本分支规则尚未生效。不得声称用户本机已部署或真实数据已验收。
+
+---
+
 # 2026-11-25｜PR #65 正式合并发布：看板排序、人工受阻、今日跟进
 
 - **用户授权**：明确要求修复 FAIL 后发布；全部开放 PR 核查仅 #65，已转 Ready 并合并 main，合并 SHA `626a1f34e661f69d35acc83c21cea45a2391842f`，核验 PR 已 merged、开放 PR 0，VERSION 2.12.0。不使用 Work，不直接部署本机。
